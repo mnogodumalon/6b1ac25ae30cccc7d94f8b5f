@@ -1,0 +1,34 @@
+{
+  "entities": {
+    "Umfragen": {
+      "placeholders_set": 4,
+      "defaults_keys": [
+        "status"
+      ],
+      "computed_keys": [],
+      "reason": "Keine Formeln, da die Umfrage reine Stammdaten ohne numerische Felder oder Datumspaare enthält; Status startet mit Offen."
+    },
+    "Terminvorschläge": {
+      "placeholders_set": 3,
+      "defaults_keys": [
+        "beginn"
+      ],
+      "computed_keys": [
+        "_terminvorschlag_dauer_stunden"
+      ],
+      "reason": "Beginn und Ende bilden ein Datumspaar, daher wird die Dauer in Stunden als virtuelles Feld für die Zusammenfassung berechnet; es gibt kein reales Dauerfeld und keinen Preis."
+    },
+    "Teilnahmen": {
+      "placeholders_set": 4,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Keine Formeln, da die Teilnahme nur Namen, Schlüssel und eine Umfrage enthält und keine numerischen oder Datumsfelder vorhanden sind."
+    },
+    "Antworten": {
+      "placeholders_set": 2,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Keine Formeln, da die Antworten nur Stammdaten mit Auswahl ohne numerische Felder sind; kein sinnvoller Standard, da die Antwort bewusst gewählt werden soll."
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "pages": {
+    "en": {
+      "Abschließen": "Finalize",
+      "Bereit zur Entscheidung": "Ready to decide",
+      "Es läuft: {0} — bei {1} gibt es schon Antworten.": "In progress: {0} — {1} already has responses.",
+      "Es läuft: {0} — noch hat niemand abgestimmt.": "In progress: {0} — nobody has voted yet.",
+      "Finalen Termin festlegen & schließen": "Set final date & close",
+      "Geschlossen": "Closed",
+      "Ja": "Yes",
+      "Jede offene Umfrage hat schon Antworten.": "Every open poll already has responses.",
+      "Keine Umfrage in dieser Ansicht.": "No polls in this view.",
+      "Keine offene Umfrage — leg eine neue an, um Termine abzustimmen.": "No open poll — create a new one to vote on dates.",
+      "Lege deine erste Umfrage an und teile den Link.": "Create your first poll and share the link.",
+      "Meiste Ja": "Most Yes",
+      "Nein": "No",
+      "Neue Umfrage": "New poll",
+      "Noch keine Antworten zum Auswerten.": "No responses to evaluate yet.",
+      "Noch keine Terminvorschläge.": "No date proposals yet.",
+      "Offen": "Open",
+      "Teilnahmen (offen)": "Participations (open)",
+      "Vielleicht": "Maybe",
+      "Vorn: {0}": "Leading: {0}",
+      "Wartet auf erste Stimme": "Waiting for first vote"
+    }
+  },
+  "v": 1
+}

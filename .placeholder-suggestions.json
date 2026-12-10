@@ -1,0 +1,23 @@
+{
+  "UmfragenDialog.tsx": {
+    "titel": "z. B. Teamessen im Mai",
+    "beschreibung": "Worum geht es bei dem Termin?",
+    "ort": "z. B. Café Central, Berlin",
+    "finaler_termin": "Welcher Termin gewinnt?"
+  },
+  "TerminvorschlaegeDialog.tsx": {
+    "umfrage": "Welche Umfrage?",
+    "beginn": "Wann beginnt der Termin?",
+    "ende": "Wann endet der Termin?"
+  },
+  "TeilnahmenDialog.tsx": {
+    "vorname": "z. B. Anna",
+    "nachname": "z. B. Schmidt",
+    "eindeutiger_schluessel": "z. B. TN-2026-001",
+    "umfrage": "Welche Umfrage?"
+  },
+  "AntwortenDialog.tsx": {
+    "teilnahme": "Welche Teilnahme?",
+    "termin": "Welcher Terminvorschlag?"
+  }
+}
