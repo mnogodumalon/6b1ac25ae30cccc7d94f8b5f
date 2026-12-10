@@ -53,7 +53,9 @@
             "umfrage",
             "eindeutiger_schluessel"
           ],
-          "key_field": "eindeutiger_schluessel"
+          "typed": [
+            "vorname"
+          ]
         },
         {
           "entity": "antworten",

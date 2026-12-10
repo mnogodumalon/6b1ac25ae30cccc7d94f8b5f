@@ -49,10 +49,10 @@
           "op": "create",
           "when": "always",
           "fields": {
-            "titel": "user",
-            "beschreibung": "user",
             "ort": "user",
-            "status": "fixed:offen"
+            "titel": "user",
+            "status": "fixed:offen",
+            "beschreibung": "user"
           },
           "multiple": false,
           "needs": {},
@@ -63,9 +63,9 @@
           "op": "create",
           "when": "always",
           "fields": {
-            "umfrage": "picked",
+            "ende": "user",
             "beginn": "user",
-            "ende": "user"
+            "umfrage": "picked"
           },
           "multiple": true,
           "needs": {},
@@ -73,7 +73,7 @@
         }
       ],
       "required": [],
-      "brief": "# Flow `umfrage-anlegen` — Umfrage mit Terminen anlegen\nDer Organisator legt eine Umfrage mit Titel, Beschreibung und Ort an und trägt gleich mehrere Terminvorschläge mit Beginn und Ende ein.\n\n## Your hook — import it, never rebuild what it owns\n`import { useUmfrageAnlegenFlow } from '@/lib/journey/flows/UmfrageAnlegen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick: umfrage), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Titel, Beschreibung und Ort der Umfrage eingeben\n2. Mehrere Terminvorschläge mit Beginn und Ende erfassen\n3. Speichern; die Umfrage ist offen und hat ihren Link und QR-Code\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- creates `umfragen`:\n    - `titel`: the user enters it (bind it through the layer: form.field/…)\n    - `beschreibung`: the user enters it (bind it through the layer: form.field/…)\n    - `ort`: the user enters it (bind it through the layer: form.field/…)\n    - `status`: fixed value `offen` — set it in the plan step's values, never ask\n- creates `terminvorschlaege` — SEVERAL per run: `flow.lists.terminvorschlaege` holds the entries (add/remove/edit), render the editor's fields inside `<ListEntries list={flow.lists.terminvorschlaege}>` on their own step; the plan creates one record per entry:\n    - `umfrage`: from the record the user picks in this flow\n    - `beginn`: the user enters it (bind it through the layer: form.field/…)\n    - `ende`: the user enters it (bind it through the layer: form.field/…)\n\n## Narrow these picks (the plan has no filter for them — J-3)\n- `umfrage` picks `umfragen`, but the plan calls 'status' its status field: pass `where: { umfrage: r => … }` to the hook so the step offers only the records that belong here (the open ones, the ones of the picked parent) — never every record of every state\n\n## Success page\n- shows: `umfragen.titel`, `umfragen.status`\n- next flows to offer: `umfrage-abschliessen`\n\n## Never write these — another flow or a tool owns them\n- `umfragen.finaler_termin` (owner: intent `umfrage-abschliessen`)\n"
+      "brief": "# Flow `umfrage-anlegen` — Umfrage mit Terminen anlegen\nDer Organisator legt eine Umfrage mit Titel, Beschreibung und Ort an und trägt gleich mehrere Terminvorschläge mit Beginn und Ende ein.\n\n## Your hook — import it, never rebuild what it owns\n`import { useUmfrageAnlegenFlow } from '@/lib/journey/flows/UmfrageAnlegen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick: umfrage), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Titel, Beschreibung und Ort der Umfrage eingeben\n2. Mehrere Terminvorschläge mit Beginn und Ende erfassen\n3. Speichern; die Umfrage ist offen und hat ihren Link und QR-Code\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- creates `umfragen`:\n    - `ort`: the user enters it (bind it through the layer: form.field/…)\n    - `titel`: the user enters it (bind it through the layer: form.field/…)\n    - `status`: fixed value `offen` — set it in the plan step's values, never ask\n    - `beschreibung`: the user enters it (bind it through the layer: form.field/…)\n- creates `terminvorschlaege` — SEVERAL per run: `flow.lists.terminvorschlaege` holds the entries (add/remove/edit), render the editor's fields inside `<ListEntries list={flow.lists.terminvorschlaege}>` on their own step; the plan creates one record per entry:\n    - `ende`: the user enters it (bind it through the layer: form.field/…)\n    - `beginn`: the user enters it (bind it through the layer: form.field/…)\n    - `umfrage`: from the record the user picks in this flow\n\n## Narrow these picks (the plan has no filter for them — J-3)\n- `umfrage` picks `umfragen`, but the plan calls 'status' its status field: pass `where: { umfrage: r => … }` to the hook so the step offers only the records that belong here (the open ones, the ones of the picked parent) — never every record of every state\n\n## Success page\n- shows: `umfragen.titel`, `umfragen.status`\n- next flows to offer: `umfrage-abschliessen`\n\n## Never write these — another flow or a tool owns them\n- `umfragen.finaler_termin` (owner: intent `umfrage-abschliessen`)\n"
     },
     {
       "slug": "umfrage-abschliessen",
@@ -89,8 +89,8 @@
           "op": "update",
           "when": "always",
           "fields": {
-            "finaler_termin": "picked",
-            "status": "fixed:geschlossen"
+            "status": "fixed:geschlossen",
+            "finaler_termin": "picked"
           },
           "multiple": false,
           "needs": {},
@@ -98,7 +98,7 @@
         }
       ],
       "required": [],
-      "brief": "# Flow `umfrage-abschliessen` — Finalen Termin festlegen und Umfrage schließen\nDer Organisator wählt eine offene Umfrage, legt aus deren Terminvorschlägen den finalen Termin fest und schließt die Umfrage.\n\n## Your hook — import it, never rebuild what it owns\n`import { useUmfrageAbschliessenFlow } from '@/lib/journey/flows/UmfrageAbschliessen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick: finaler_termin), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. This flow CHANGES a record of `umfragen`: `{...flow.picks.umfragen.select} {...flow.pick('umfragen')}` picks it, the hook prefills the form with its current values and updates THAT record — never a create step, never a list from useDashboardData. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Offene Umfrage auswählen\n2. Finalen Termin aus den Terminvorschlägen dieser Umfrage wählen\n3. Umfrage schließen\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- updates `umfragen`:\n    - `finaler_termin`: from the record the user picks in this flow\n    - `status`: fixed value `geschlossen` — set it in the plan step's values, never ask\n\n## Reads\n- `umfragen` columns titel, ort, status\n- `terminvorschlaege` columns umfrage, beginn, ende\n\n## Success page\n- the success page offers the way back — `undo={flow.undo}` on <SuccessStep>: „Umfrage wieder öffnen“ sets status=offen\n- shows: `umfragen.finaler_termin`, `umfragen.status`\n\n## Never write these — another flow or a tool owns them\n- `umfragen.titel` (owner: intent `umfrage-anlegen`)\n- `umfragen.beschreibung` (owner: intent `umfrage-anlegen`)\n- `umfragen.ort` (owner: intent `umfrage-anlegen`)\n- `terminvorschlaege.umfrage` (owner: intent `umfrage-anlegen`)\n- `terminvorschlaege.beginn` (owner: intent `umfrage-anlegen`)\n- `terminvorschlaege.ende` (owner: intent `umfrage-anlegen`)\n"
+      "brief": "# Flow `umfrage-abschliessen` — Finalen Termin festlegen und Umfrage schließen\nDer Organisator wählt eine offene Umfrage, legt aus deren Terminvorschlägen den finalen Termin fest und schließt die Umfrage.\n\n## Your hook — import it, never rebuild what it owns\n`import { useUmfrageAbschliessenFlow } from '@/lib/journey/flows/UmfrageAbschliessen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick: finaler_termin), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. This flow CHANGES a record of `umfragen`: `{...flow.picks.umfragen.select} {...flow.pick('umfragen')}` picks it, the hook prefills the form with its current values and updates THAT record — never a create step, never a list from useDashboardData. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Offene Umfrage auswählen\n2. Finalen Termin aus den Terminvorschlägen dieser Umfrage wählen\n3. Umfrage schließen\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- updates `umfragen`:\n    - `status`: fixed value `geschlossen` — set it in the plan step's values, never ask\n    - `finaler_termin`: from the record the user picks in this flow\n\n## Reads\n- `umfragen` columns titel, ort, status\n- `terminvorschlaege` columns umfrage, beginn, ende\n\n## Success page\n- the success page offers the way back — `undo={flow.undo}` on <SuccessStep>: „Umfrage wieder öffnen“ sets status=offen\n- shows: `umfragen.finaler_termin`, `umfragen.status`\n\n## Never write these — another flow or a tool owns them\n- `umfragen.ort` (owner: intent `umfrage-anlegen`)\n- `umfragen.titel` (owner: intent `umfrage-anlegen`)\n- `umfragen.beschreibung` (owner: intent `umfrage-anlegen`)\n- `terminvorschlaege.ende` (owner: intent `umfrage-anlegen`)\n- `terminvorschlaege.beginn` (owner: intent `umfrage-anlegen`)\n- `terminvorschlaege.umfrage` (owner: intent `umfrage-anlegen`)\n"
     }
   ],
   "public_pages": [
@@ -156,9 +156,9 @@
         {
           "entity": "teilnahmen",
           "fields": {
+            "umfrage": "picked",
             "vorname": "user",
             "nachname": "user",
-            "umfrage": "picked",
             "eindeutiger_schluessel": "derived:record_key"
           },
           "fixed": {},
@@ -170,9 +170,9 @@
         {
           "entity": "antworten",
           "fields": {
-            "teilnahme": "picked",
             "termin": "picked",
-            "auswahl": "user"
+            "auswahl": "user",
+            "teilnahme": "picked"
           },
           "fixed": {},
           "multiple": true,
@@ -231,16 +231,16 @@
   ],
   "ownership": {
     "umfragen": {
-      "titel": "intent:umfrage-anlegen",
-      "beschreibung": "intent:umfrage-anlegen",
       "ort": "intent:umfrage-anlegen",
+      "titel": "intent:umfrage-anlegen",
       "status": "intent:umfrage-abschliessen",
+      "beschreibung": "intent:umfrage-anlegen",
       "finaler_termin": "intent:umfrage-abschliessen"
     },
     "terminvorschlaege": {
-      "umfrage": "intent:umfrage-anlegen",
+      "ende": "intent:umfrage-anlegen",
       "beginn": "intent:umfrage-anlegen",
-      "ende": "intent:umfrage-anlegen"
+      "umfrage": "intent:umfrage-anlegen"
     }
   },
   "dashboard": {

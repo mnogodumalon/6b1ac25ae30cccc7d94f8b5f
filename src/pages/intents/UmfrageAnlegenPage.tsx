@@ -28,7 +28,17 @@ export default function UmfrageAnlegenPage() {
       forms={flow.formList}
       draftKey={flow.draftKey}
       intro={{
-        description: tx('Lege eine Terminumfrage an und schlage gleich mehrere Termine vor.'),
+        description: (
+          <div className="space-y-2 text-left">
+            <p>{tx('Was kannst du hier tun? Du legst eine Terminumfrage an:')}</p>
+            <ul className="list-disc space-y-1 pl-5">
+              <li>{tx('Du gibst der Umfrage einen Titel, eine Beschreibung und einen Ort.')}</li>
+              <li>{tx('Du fügst mehrere Terminvorschläge mit Beginn und Ende hinzu.')}</li>
+              <li>{tx('Beim Speichern ist die Umfrage offen und bekommt ihren Link und QR-Code.')}</li>
+              <li>{tx('Danach kannst du sie mit dem Ablauf „Umfrage abschließen“ schließen.')}</li>
+            </ul>
+          </div>
+        ),
         needs: [tx('Titel der Umfrage'), tx('Terminvorschläge mit Beginn und Ende')],
       }}
     >
