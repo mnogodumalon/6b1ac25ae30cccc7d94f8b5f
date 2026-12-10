@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "pages": [
+    {
+      "slug": "termin-abstimmen",
+      "component": "TerminAbstimmen",
+      "title": "Termin abstimmen",
+      "endpoints": [
+        {
+          "entity": "umfragen",
+          "op": "list",
+          "fields": [
+            "titel",
+            "beschreibung",
+            "ort",
+            "status",
+            "finaler_termin"
+          ]
+        },
+        {
+          "entity": "terminvorschlaege",
+          "op": "list",
+          "fields": [
+            "umfrage",
+            "beginn",
+            "ende"
+          ]
+        },
+        {
+          "entity": "teilnahmen",
+          "op": "list",
+          "fields": [
+            "vorname",
+            "nachname",
+            "umfrage"
+          ]
+        },
+        {
+          "entity": "antworten",
+          "op": "list",
+          "fields": [
+            "auswahl",
+            "teilnahme",
+            "termin"
+          ]
+        },
+        {
+          "entity": "teilnahmen",
+          "op": "create",
+          "fields": [
+            "vorname",
+            "nachname",
+            "umfrage",
+            "eindeutiger_schluessel"
+          ],
+          "key_field": "eindeutiger_schluessel"
+        },
+        {
+          "entity": "antworten",
+          "op": "create",
+          "fields": [
+            "teilnahme",
+            "termin",
+            "auswahl"
+          ]
+        }
+      ],
+      "link_param": {
+        "name": "umfrage",
+        "entity": "umfragen",
+        "label_field": "titel"
+      },
+      "door_per_record": true
+    }
+  ]
+}
